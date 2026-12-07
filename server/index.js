@@ -47,17 +47,6 @@ const ensureDB = async () => {
     }
 };
 
-// Middleware to ensure MongoDB is connected on serverless cold starts
-const handler = async (req, res) => {
-    try {
-        await ensureDB();
-        return app(req, res);
-    } catch (error) {
-        console.error("Server initialization failed:", error.message);
-        return res.status(500).json({ message: "Internal Server Error" });
-    }
-};
-
 // Local development server
 if (process.env.NODE_ENV !== "production") {
     ensureDB()
@@ -72,4 +61,4 @@ if (process.env.NODE_ENV !== "production") {
         });
 }
 
-export default handler;
+export default app;
