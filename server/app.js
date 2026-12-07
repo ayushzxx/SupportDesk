@@ -23,28 +23,32 @@ const app = express();
 // );
 
 app.use(
-    helmet({
-        crossOriginResourcePolicy: { policy: "cross-origin" },
-    })
+  helmet({
+    crossOriginResourcePolicy: { policy: "cross-origin" },
+  })
 );
 
 const allowedOrigins = [
-    process.env.CLIENT_URL?.replace(/\/$/, ""),
-    "http://localhost:3000",
+  process.env.CLIENT_URL?.replace(/\/$/, ""),
+  "http://localhost:3000",
 ].filter(Boolean);
 
-const corsOptions = {
+app.use(
+  cors({
     origin: (origin, callback) => {
-        if (!origin || allowedOrigins.includes(origin.replace(/\/$/, ""))) {
-            callback(null, true);
-        } else {
-            callback(new Error(`Not allowed by CORS: ${origin}`));
-        }
+      if (!origin || allowedOrigins.includes(origin.replace(/\/$/, ""))) {
+        callback(null, true);
+      } else {
+        callback(null, false);
+      }
     },
     credentials: true,
     methods: ["GET", "POST", "PUT", "PATCH", "DELETE", "OPTIONS"],
     allowedHeaders: ["Content-Type", "Authorization"],
-};
+  })
+);
+
+
 
 app.use(cors(corsOptions));
 app.options("*", cors(corsOptions));
