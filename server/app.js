@@ -13,41 +13,14 @@ import adminRoutes from "./routes/adminRoutes.js";
 
 const app = express();
 
-// app.use(helmet());
-
-// app.use(
-//     cors({
-//         origin: process.env.CLIENT_URL,
-//         credentials: true
-//     })
-// );
+app.use(helmet());
 
 app.use(
-  helmet({
-    crossOriginResourcePolicy: { policy: "cross-origin" },
-  })
+    cors({
+        origin: process.env.CLIENT_URL,
+        credentials: true
+    })
 );
-
-const allowedOrigins = [
-  process.env.CLIENT_URL?.replace(/\/$/, ""),
-  "http://localhost:3000",
-].filter(Boolean);
-
-app.use(
-  cors({
-    origin: (origin, callback) => {
-      if (!origin || allowedOrigins.includes(origin.replace(/\/$/, ""))) {
-        callback(null, true);
-      } else {
-        callback(null, false);
-      }
-    },
-    credentials: true,
-    methods: ["GET", "POST", "PUT", "PATCH", "DELETE", "OPTIONS"],
-    allowedHeaders: ["Content-Type", "Authorization"],
-  })
-);
-
 
 
 app.use(cors(corsOptions));
