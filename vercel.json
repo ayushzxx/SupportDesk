@@ -1,13 +1,16 @@
+
+
 {
-    "$schema": "https://openapi.vercel.sh/vercel.json",
-    "services": {
-        "client": {
-            "root": "client",
-            "framework": "nextjs"
-        },
-        "server": {
-            "root": "server",
-            "framework": "express"
-        }
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "services": {
+    "client": {
+      "root": "client",
+      "framework": "nextjs"
+    },
+    "server": {
+      "root": "server",
+      "framework": "express",
+      "routePrefix": "/api"
     }
+  }
 }
