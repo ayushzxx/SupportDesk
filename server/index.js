@@ -62,7 +62,23 @@ if (process.env.NODE_ENV !== "production") {
 }
 
 // Vercel serverless handler
+// const handler = async (req, res) => {
+//     try {
+//         await ensureDB();
+//         return app(req, res);
+//     } catch (error) {
+//         console.error("Server initialization failed:", error.message);
+//         return res.status(500).json({ message: "Database connection failed" });
+//     }
+// };
+
+// export default handler;
+
+// Vercel serverless handler
 const handler = async (req, res) => {
+    if (req.method === "OPTIONS") {
+        return app(req, res);
+    }
     try {
         await ensureDB();
         return app(req, res);
