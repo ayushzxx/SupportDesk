@@ -111,21 +111,39 @@ export const login = async (req, res, next) => {
     }
 }
 
+// export const logout = (req, res) => {
+//     res.clearCookie("auth_token", {
+//         httpOnly: true,
+//         secure: process.env.NODE_ENV === "production",
+//         sameSite: "lax",
+//         path: "/"
+//     })
+
+//     return res.status(200).json({
+//         success: true,
+//         message: "Logout successful"
+//     })
+// }
+
+// Get logged in user
+
+
 export const logout = (req, res) => {
+    const isProduction = process.env.NODE_ENV === "production";
+
     res.clearCookie("auth_token", {
         httpOnly: true,
-        secure: process.env.NODE_ENV === "production",
-        sameSite: "lax",
-        path: "/"
-    })
+        secure: isProduction,
+        sameSite: isProduction ? "none" : "lax",
+        path: "/",
+    });
 
     return res.status(200).json({
         success: true,
-        message: "Logout successful"
-    })
-}
+        message: "Logout successful",
+    });
+};
 
-// Get logged in user
 
 export const getMe = async (req, res) => {
     return res.status(200).json({
